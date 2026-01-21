@@ -1,0 +1,84 @@
+﻿@model IEnumerable<WebVeterinaria.Models.Atencion>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaHora)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TemperaturaC)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PesoKg)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FrecCardiaca)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FrecResp)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Observacion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdCitaNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdPacienteNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdVeterinarioNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaHora)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TemperaturaC)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PesoKg)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FrecCardiaca)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FrecResp)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Observacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdCitaNavigation.IdCita)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdPacienteNavigation.IdPaciente)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdVeterinarioNavigation.IdVeterinario)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdAtencion">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IdAtencion">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdAtencion">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

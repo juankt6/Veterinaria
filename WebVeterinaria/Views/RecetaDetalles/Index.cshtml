@@ -1,0 +1,66 @@
+﻿@model IEnumerable<WebVeterinaria.Models.RecetaDetalle>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdReceta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdMedicamento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Dosis)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Frecuencia)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Duracion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Via)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdReceta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdMedicamento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Dosis)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Frecuencia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Duracion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Via)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdRecetaDetalle">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IdRecetaDetalle">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdRecetaDetalle">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

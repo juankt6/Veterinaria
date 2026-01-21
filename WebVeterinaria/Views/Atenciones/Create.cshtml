@@ -1,0 +1,66 @@
+﻿@model WebVeterinaria.Models.Atencion
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Create</h1>
+
+<h4>Atencion</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="IdCita" class="control-label"></label>
+                <select asp-for="IdCita" class ="form-control" asp-items="ViewBag.IdCita"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdPaciente" class="control-label"></label>
+                <select asp-for="IdPaciente" class ="form-control" asp-items="ViewBag.IdPaciente"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdVeterinario" class="control-label"></label>
+                <select asp-for="IdVeterinario" class ="form-control" asp-items="ViewBag.IdVeterinario"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="TemperaturaC" class="control-label"></label>
+                <input asp-for="TemperaturaC" class="form-control" />
+                <span asp-validation-for="TemperaturaC" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PesoKg" class="control-label"></label>
+                <input asp-for="PesoKg" class="form-control" />
+                <span asp-validation-for="PesoKg" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FrecCardiaca" class="control-label"></label>
+                <input asp-for="FrecCardiaca" class="form-control" />
+                <span asp-validation-for="FrecCardiaca" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FrecResp" class="control-label"></label>
+                <input asp-for="FrecResp" class="form-control" />
+                <span asp-validation-for="FrecResp" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Observacion" class="control-label"></label>
+                <input asp-for="Observacion" class="form-control" />
+                <span asp-validation-for="Observacion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
